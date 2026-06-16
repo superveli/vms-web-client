@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionGuard – Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🎥</div>
+      <div>
+        <div class="sidebar-logo-text">VisionGuard</div>
+        <div class="sidebar-logo-sub">Cloud VMS</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="index.html" class="nav-item" data-page="index.html">
+        <span class="nav-item-icon">🏠</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="cameras.html">
+        <span class="nav-item-icon">📷</span> Live Cameras
+      </a>
+      <a href="#" class="nav-item" data-page="events.html">
+        <span class="nav-item-icon">🔔</span> Events
+        <span class="nav-item-badge">3</span>
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Analytics</div>
+      <a href="analytics.html?tab=line-counts" class="nav-item" data-page="analytics.html">
+        <span class="nav-item-icon">📈</span> Line Counts
+      </a>
+      <a href="analytics.html?tab=occupancy" class="nav-item">
+        <span class="nav-item-icon">👥</span> Occupancy
+      </a>
+      <a href="analytics.html?tab=motion" class="nav-item">
+        <span class="nav-item-icon">🔥</span> Motion
+      </a>
+      <a href="analytics.html?tab=heatmap" class="nav-item">
+        <span class="nav-item-icon">🗺️</span> Heat Map
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">System</div>
+      <a href="#" class="nav-item">
+        <span class="nav-item-icon">⚙️</span> Settings
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-item-icon">👤</span> Users
+      </a>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-section-label mb-2">Camera Status</div>
+      <div id="camera-status-list" class="flex flex-col gap-1"></div>
+    </div>
+  </aside>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <header class="topbar">
+    <button id="sidebar-toggle" class="btn btn-ghost btn-icon" aria-label="Toggle sidebar">☰</button>
+    <div class="topbar-title">Dashboard</div>
+
+    <div class="topbar-controls">
+      <div class="live-indicator">
+        <span class="live-dot"></span> Live
+      </div>
+      <span class="topbar-time" id="topbar-clock"></span>
+      <button class="btn btn-outline btn-sm" onclick="location.reload()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-content" id="dashboard-content">
+
+    <!-- Alert banner -->
+    <div class="alert-banner" id="alert-banner">
+      <span>⚠</span>
+      <span class="alert-text">Loading alerts…</span>
+      <button class="alert-banner-close" aria-label="Close">×</button>
+    </div>
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="page-title-group">
+        <h1>Overview Dashboard</h1>
+        <p>Real-time surveillance analytics across all cameras</p>
+      </div>
+      <div class="page-actions">
+        <a href="analytics.html" class="btn btn-primary">📊 Analytics</a>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-accent" style="background:#0d6efd"></div>
+        <div class="stat-label">Today – Entries</div>
+        <div class="stat-value" id="stat-today-in">–</div>
+        <div class="stat-change up">↑ Compared to yesterday</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-accent" style="background:#dc3545"></div>
+        <div class="stat-label">Today – Exits</div>
+        <div class="stat-value" id="stat-today-out">–</div>
+        <div class="stat-change down">↓ Normal range</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-accent" style="background:#28a745"></div>
+        <div class="stat-label">Current Occupancy</div>
+        <div class="stat-value" id="stat-total-occupancy">–</div>
+        <div class="flex items-center gap-2 mt-2">
+          <div class="progress" style="flex:1">
+            <div class="progress-bar success" id="occupancy-progress" style="width:0%"></div>
+          </div>
+          <span class="text-xs" id="stat-occupancy-pct">–</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-accent" style="background:#ffc107"></div>
+        <div class="stat-label">Peak Hour</div>
+        <div class="stat-value" id="stat-peak-hour">–</div>
+        <div class="stat-change" style="color:var(--color-warning)">
+          <span id="stat-peak-count">–</span> people
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-accent" style="background:#00d4aa"></div>
+        <div class="stat-label">Week – Total IN</div>
+        <div class="stat-value" id="stat-week-in">–</div>
+        <div class="stat-change up">↑ 7-day rolling</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="chart-grid chart-grid-2 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Weekly Line Counts</span>
+          <a href="analytics.html?tab=line-counts" class="btn btn-ghost btn-sm">View all →</a>
+        </div>
+        <div class="card-body chart-canvas-wrap">
+          <canvas id="chart-weekly-counts" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Occupancy Trend (Today)</span>
+          <a href="analytics.html?tab=occupancy" class="btn btn-ghost btn-sm">View all →</a>
+        </div>
+        <div class="card-body chart-canvas-wrap">
+          <canvas id="chart-occupancy-trend" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Motion mini chart -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <span class="card-title">Motion Activity – Today (Entrance A)</span>
+        <a href="analytics.html?tab=motion" class="btn btn-ghost btn-sm">Full histogram →</a>
+      </div>
+      <div class="card-body chart-canvas-wrap">
+        <canvas id="chart-motion-mini" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- Camera grid -->
+    <div class="page-header">
+      <div class="page-title-group">
+        <h2>Camera Feeds</h2>
+        <p>Click a camera to view analytics</p>
+      </div>
+    </div>
+    <div class="camera-grid" id="camera-grid"></div>
+
+  </main>
+</div>
+
+<!-- Sidebar overlay (mobile) -->
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;"></div>
+
+<!-- Dependencies -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+<!-- App scripts -->
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

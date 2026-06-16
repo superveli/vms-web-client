@@ -1,0 +1,94 @@
+{
+  "cameras": [
+    {
+      "id": "cam-01",
+      "name": "Entrance A",
+      "width": 640,
+      "height": 360,
+      "points": [
+        { "x": 320, "y": 280, "intensity": 0.95 },
+        { "x": 300, "y": 270, "intensity": 0.88 },
+        { "x": 340, "y": 290, "intensity": 0.82 },
+        { "x": 310, "y": 300, "intensity": 0.75 },
+        { "x": 330, "y": 260, "intensity": 0.70 },
+        { "x": 280, "y": 280, "intensity": 0.65 },
+        { "x": 360, "y": 275, "intensity": 0.60 },
+        { "x": 290, "y": 260, "intensity": 0.55 },
+        { "x": 350, "y": 310, "intensity": 0.50 },
+        { "x": 200, "y": 180, "intensity": 0.42 },
+        { "x": 210, "y": 190, "intensity": 0.38 },
+        { "x": 190, "y": 175, "intensity": 0.35 },
+        { "x": 450, "y": 200, "intensity": 0.45 },
+        { "x": 460, "y": 210, "intensity": 0.40 },
+        { "x": 440, "y": 195, "intensity": 0.38 },
+        { "x": 100, "y": 100, "intensity": 0.20 },
+        { "x": 540, "y": 100, "intensity": 0.15 },
+        { "x": 100, "y": 300, "intensity": 0.10 },
+        { "x": 540, "y": 300, "intensity": 0.12 },
+        { "x": 320, "y": 150, "intensity": 0.30 },
+        { "x": 320, "y": 320, "intensity": 0.88 },
+        { "x": 315, "y": 295, "intensity": 0.91 },
+        { "x": 325, "y": 285, "intensity": 0.87 },
+        { "x": 305, "y": 275, "intensity": 0.79 },
+        { "x": 335, "y": 265, "intensity": 0.73 }
+      ]
+    },
+    {
+      "id": "cam-02",
+      "name": "Exit B",
+      "width": 640,
+      "height": 360,
+      "points": [
+        { "x": 480, "y": 300, "intensity": 0.90 },
+        { "x": 470, "y": 290, "intensity": 0.85 },
+        { "x": 490, "y": 310, "intensity": 0.80 },
+        { "x": 460, "y": 300, "intensity": 0.72 },
+        { "x": 500, "y": 295, "intensity": 0.68 },
+        { "x": 150, "y": 180, "intensity": 0.55 },
+        { "x": 160, "y": 190, "intensity": 0.50 },
+        { "x": 140, "y": 175, "intensity": 0.45 },
+        { "x": 300, "y": 200, "intensity": 0.38 },
+        { "x": 310, "y": 210, "intensity": 0.35 },
+        { "x": 100, "y": 100, "intensity": 0.15 },
+        { "x": 540, "y": 100, "intensity": 0.18 },
+        { "x": 320, "y": 180, "intensity": 0.30 }
+      ]
+    },
+    {
+      "id": "cam-03",
+      "name": "Gate C",
+      "width": 640,
+      "height": 360,
+      "points": [
+        { "x": 320, "y": 180, "intensity": 0.88 },
+        { "x": 310, "y": 170, "intensity": 0.80 },
+        { "x": 330, "y": 190, "intensity": 0.75 },
+        { "x": 300, "y": 180, "intensity": 0.68 },
+        { "x": 340, "y": 175, "intensity": 0.62 },
+        { "x": 200, "y": 280, "intensity": 0.50 },
+        { "x": 440, "y": 280, "intensity": 0.45 },
+        { "x": 120, "y": 100, "intensity": 0.20 },
+        { "x": 520, "y": 100, "intensity": 0.18 }
+      ]
+    },
+    {
+      "id": "cam-04",
+      "name": "Corridor D",
+      "width": 640,
+      "height": 360,
+      "points": [
+        { "x": 320, "y": 200, "intensity": 0.80 },
+        { "x": 250, "y": 200, "intensity": 0.70 },
+        { "x": 390, "y": 200, "intensity": 0.65 },
+        { "x": 180, "y": 200, "intensity": 0.55 },
+        { "x": 460, "y": 200, "intensity": 0.52 },
+        { "x": 110, "y": 200, "intensity": 0.40 },
+        { "x": 530, "y": 200, "intensity": 0.38 },
+        { "x": 320, "y": 150, "intensity": 0.30 },
+        { "x": 320, "y": 250, "intensity": 0.32 }
+      ]
+    }
+  ],
+  "timeRanges": ["Last Hour", "Last 6 Hours", "Today", "Last 7 Days"],
+  "colorScales": ["Heat", "Blue-Red", "Grayscale"]
+}

@@ -1,0 +1,68 @@
+{
+  "cameras": [
+    { "id": "cam-01", "name": "Entrance A", "location": "Main Lobby" },
+    { "id": "cam-02", "name": "Exit B",     "location": "Parking Lot" },
+    { "id": "cam-03", "name": "Gate C",     "location": "Side Entrance" },
+    { "id": "cam-04", "name": "Corridor D", "location": "Floor 2" }
+  ],
+  "lines": [
+    { "id": "line-01", "cameraId": "cam-01", "name": "Line 1 – Pedestrian", "type": "people" },
+    { "id": "line-02", "cameraId": "cam-01", "name": "Line 2 – Vehicle",    "type": "vehicle" },
+    { "id": "line-03", "cameraId": "cam-02", "name": "Line 1 – Pedestrian", "type": "people" },
+    { "id": "line-04", "cameraId": "cam-03", "name": "Line 1 – Mixed",      "type": "people" }
+  ],
+  "data": {
+    "hourly": [
+      { "timestamp": "2026-06-16T00:00:00Z", "lineId": "line-01", "in": 0,  "out": 0  },
+      { "timestamp": "2026-06-16T01:00:00Z", "lineId": "line-01", "in": 1,  "out": 0  },
+      { "timestamp": "2026-06-16T02:00:00Z", "lineId": "line-01", "in": 0,  "out": 1  },
+      { "timestamp": "2026-06-16T03:00:00Z", "lineId": "line-01", "in": 0,  "out": 0  },
+      { "timestamp": "2026-06-16T04:00:00Z", "lineId": "line-01", "in": 2,  "out": 1  },
+      { "timestamp": "2026-06-16T05:00:00Z", "lineId": "line-01", "in": 5,  "out": 3  },
+      { "timestamp": "2026-06-16T06:00:00Z", "lineId": "line-01", "in": 18, "out": 4  },
+      { "timestamp": "2026-06-16T07:00:00Z", "lineId": "line-01", "in": 42, "out": 10 },
+      { "timestamp": "2026-06-16T08:00:00Z", "lineId": "line-01", "in": 87, "out": 22 },
+      { "timestamp": "2026-06-16T09:00:00Z", "lineId": "line-01", "in": 64, "out": 31 },
+      { "timestamp": "2026-06-16T10:00:00Z", "lineId": "line-01", "in": 55, "out": 40 },
+      { "timestamp": "2026-06-16T11:00:00Z", "lineId": "line-01", "in": 71, "out": 55 },
+      { "timestamp": "2026-06-16T12:00:00Z", "lineId": "line-01", "in": 93, "out": 67 },
+      { "timestamp": "2026-06-16T13:00:00Z", "lineId": "line-01", "in": 88, "out": 72 },
+      { "timestamp": "2026-06-16T14:00:00Z", "lineId": "line-01", "in": 76, "out": 80 },
+      { "timestamp": "2026-06-16T15:00:00Z", "lineId": "line-01", "in": 60, "out": 85 },
+      { "timestamp": "2026-06-16T16:00:00Z", "lineId": "line-01", "in": 45, "out": 90 },
+      { "timestamp": "2026-06-16T17:00:00Z", "lineId": "line-01", "in": 30, "out": 75 },
+      { "timestamp": "2026-06-16T18:00:00Z", "lineId": "line-01", "in": 20, "out": 55 },
+      { "timestamp": "2026-06-16T19:00:00Z", "lineId": "line-01", "in": 12, "out": 30 },
+      { "timestamp": "2026-06-16T20:00:00Z", "lineId": "line-01", "in": 8,  "out": 18 },
+      { "timestamp": "2026-06-16T21:00:00Z", "lineId": "line-01", "in": 4,  "out": 10 },
+      { "timestamp": "2026-06-16T22:00:00Z", "lineId": "line-01", "in": 2,  "out": 5  },
+      { "timestamp": "2026-06-16T23:00:00Z", "lineId": "line-01", "in": 1,  "out": 2  },
+      { "timestamp": "2026-06-16T00:00:00Z", "lineId": "line-02", "in": 0,  "out": 0  },
+      { "timestamp": "2026-06-16T06:00:00Z", "lineId": "line-02", "in": 5,  "out": 2  },
+      { "timestamp": "2026-06-16T07:00:00Z", "lineId": "line-02", "in": 22, "out": 8  },
+      { "timestamp": "2026-06-16T08:00:00Z", "lineId": "line-02", "in": 38, "out": 14 },
+      { "timestamp": "2026-06-16T09:00:00Z", "lineId": "line-02", "in": 29, "out": 20 },
+      { "timestamp": "2026-06-16T10:00:00Z", "lineId": "line-02", "in": 18, "out": 25 },
+      { "timestamp": "2026-06-16T16:00:00Z", "lineId": "line-02", "in": 12, "out": 30 },
+      { "timestamp": "2026-06-16T17:00:00Z", "lineId": "line-02", "in": 8,  "out": 35 },
+      { "timestamp": "2026-06-16T18:00:00Z", "lineId": "line-02", "in": 5,  "out": 22 }
+    ],
+    "daily": [
+      { "date": "2026-06-10", "lineId": "line-01", "totalIn": 520, "totalOut": 498 },
+      { "date": "2026-06-11", "lineId": "line-01", "totalIn": 610, "totalOut": 587 },
+      { "date": "2026-06-12", "lineId": "line-01", "totalIn": 480, "totalOut": 465 },
+      { "date": "2026-06-13", "lineId": "line-01", "totalIn": 390, "totalOut": 375 },
+      { "date": "2026-06-14", "lineId": "line-01", "totalIn": 270, "totalOut": 260 },
+      { "date": "2026-06-15", "lineId": "line-01", "totalIn": 540, "totalOut": 518 },
+      { "date": "2026-06-16", "lineId": "line-01", "totalIn": 627, "totalOut": 599 }
+    ],
+    "summary": {
+      "todayIn": 627,
+      "todayOut": 599,
+      "weekIn": 3410,
+      "weekOut": 3302,
+      "peakHour": "08:00",
+      "peakCount": 87
+    }
+  }
+}

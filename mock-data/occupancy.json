@@ -1,0 +1,44 @@
+{
+  "zones": [
+    { "id": "zone-01", "name": "Main Hall",     "capacity": 200 },
+    { "id": "zone-02", "name": "Conference A",  "capacity": 50  },
+    { "id": "zone-03", "name": "Cafeteria",     "capacity": 120 },
+    { "id": "zone-04", "name": "Parking Lot",   "capacity": 80  }
+  ],
+  "current": [
+    { "zoneId": "zone-01", "count": 143, "timestamp": "2026-06-16T16:45:00Z" },
+    { "zoneId": "zone-02", "count": 28,  "timestamp": "2026-06-16T16:45:00Z" },
+    { "zoneId": "zone-03", "count": 67,  "timestamp": "2026-06-16T16:45:00Z" },
+    { "zoneId": "zone-04", "count": 55,  "timestamp": "2026-06-16T16:45:00Z" }
+  ],
+  "historical": {
+    "hourly": [
+      { "timestamp": "2026-06-16T00:00:00Z", "zoneId": "zone-01", "count": 5   },
+      { "timestamp": "2026-06-16T01:00:00Z", "zoneId": "zone-01", "count": 3   },
+      { "timestamp": "2026-06-16T02:00:00Z", "zoneId": "zone-01", "count": 2   },
+      { "timestamp": "2026-06-16T03:00:00Z", "zoneId": "zone-01", "count": 1   },
+      { "timestamp": "2026-06-16T04:00:00Z", "zoneId": "zone-01", "count": 4   },
+      { "timestamp": "2026-06-16T05:00:00Z", "zoneId": "zone-01", "count": 12  },
+      { "timestamp": "2026-06-16T06:00:00Z", "zoneId": "zone-01", "count": 35  },
+      { "timestamp": "2026-06-16T07:00:00Z", "zoneId": "zone-01", "count": 78  },
+      { "timestamp": "2026-06-16T08:00:00Z", "zoneId": "zone-01", "count": 145 },
+      { "timestamp": "2026-06-16T09:00:00Z", "zoneId": "zone-01", "count": 162 },
+      { "timestamp": "2026-06-16T10:00:00Z", "zoneId": "zone-01", "count": 170 },
+      { "timestamp": "2026-06-16T11:00:00Z", "zoneId": "zone-01", "count": 185 },
+      { "timestamp": "2026-06-16T12:00:00Z", "zoneId": "zone-01", "count": 178 },
+      { "timestamp": "2026-06-16T13:00:00Z", "zoneId": "zone-01", "count": 190 },
+      { "timestamp": "2026-06-16T14:00:00Z", "zoneId": "zone-01", "count": 182 },
+      { "timestamp": "2026-06-16T15:00:00Z", "zoneId": "zone-01", "count": 175 },
+      { "timestamp": "2026-06-16T16:00:00Z", "zoneId": "zone-01", "count": 143 }
+    ]
+  },
+  "peaks": [
+    { "zoneId": "zone-01", "peakCount": 190, "peakTime": "2026-06-16T13:00:00Z" },
+    { "zoneId": "zone-02", "peakCount": 48,  "peakTime": "2026-06-16T10:00:00Z" },
+    { "zoneId": "zone-03", "peakCount": 115, "peakTime": "2026-06-16T12:00:00Z" },
+    { "zoneId": "zone-04", "peakCount": 72,  "peakTime": "2026-06-16T08:30:00Z" }
+  ],
+  "alerts": [
+    { "zoneId": "zone-01", "type": "near-capacity", "threshold": 90, "current": 95, "message": "Main Hall near capacity" }
+  ]
+}
